@@ -9,12 +9,12 @@
 <style>
 :root{--cream:#f3efe8;--ink:#fff5f3;--script:'Great Vibes','Brush Script MT',cursive;--serif:'Playfair Display',Georgia,serif;--hand:'Caveat','Comic Sans MS',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{background:var(--cream);color:var(--ink);font-family:var(--serif);overflow-x:hidden}
 body.lock{overflow:hidden;height:100%}
-#stage{position:fixed;inset:0;background:var(--cream);z-index:10;transition:opacity 1.2s,background .8s}
+#stage{position:fixed;inset:0;height:100vh;height:100dvh;background:var(--cream);z-index:10;transition:opacity 1.2s,background .8s}
 #stage.out{opacity:0;pointer-events:none}
-#lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s;animation:in 1s both}
+#lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(18px,2vh);transition:opacity .8s;animation:in 1s both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 #lock.gone{opacity:0;pointer-events:none}
 .heart{width:52px;height:48px;color:#e0364f;animation:beat 1.2s infinite;filter:drop-shadow(0 4px 8px #e0364f55)}
@@ -22,8 +22,8 @@ body.lock{overflow:hidden;height:100%}
 #dots{display:flex;gap:14px;margin:4px 0}
 #dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid #c9b8b8;transition:.25s}
 #dots i.on{background:#d33a52;border-color:#d33a52;transform:scale(1.25)}
-#pad{display:grid;grid-template-columns:repeat(3,68px);gap:14px}
-#pad button{width:68px;height:68px;border-radius:50%;border:0;background:#e9e4de;color:#555;font:600 22px var(--serif);cursor:pointer;box-shadow:0 3px 8px #0001;transition:transform .15s,background .15s;animation:pop .5s both}
+#pad{--k:min(68px,max(48px,9vh));display:grid;grid-template-columns:repeat(3,var(--k));gap:min(14px,1.8vh)}
+#pad button{width:var(--k);height:var(--k);touch-action:manipulation;border-radius:50%;border:0;background:#e9e4de;color:#555;font:600 22px var(--serif);cursor:pointer;box-shadow:0 3px 8px #0001;transition:transform .15s,background .15s;animation:pop .5s both}
 #pad button:hover{transform:scale(1.07)}
 #pad button:active{background:#f3c9d0;transform:scale(.92)}
 #pad .x{background:#f6d6da;color:#c8344a}
@@ -37,11 +37,11 @@ body.lock{overflow:hidden;height:100%}
 #tap.on{opacity:1;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 #main{display:none;background:linear-gradient(#b0102a,#7a0b1d 40%,#5a0714)}
-section{min-height:100vh;padding:12vh 6vw;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;overflow:hidden}
+section{min-height:100vh;min-height:100svh;padding:12vh 6vw;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;overflow:hidden}
 h2{font:italic 600 clamp(34px,6vw,58px) var(--serif);margin:0 0 6px;text-align:center;background:linear-gradient(90deg,#fff,#ffc9d6,#fff1b0,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
 @keyframes shim{to{background-position:200% 0}}
 .sub{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-bottom:34px;text-align:center}
-.big{font:var(--script);font-size:clamp(46px,9vw,92px);text-align:center;line-height:1.15;position:relative;z-index:2;text-shadow:0 3px 18px #0007}
+.big{font-family:var(--script);font-weight:400;font-size:clamp(46px,9vw,92px);text-align:center;line-height:1.15;position:relative;z-index:2;text-shadow:0 3px 18px #0007}
 .rv{opacity:0;transform:translateY(34px);transition:1s}
 .rv.in{opacity:1;transform:none}
 .big.in{animation:glow 3s ease-in-out infinite alternate}
@@ -58,9 +58,11 @@ h2{font:italic 600 clamp(34px,6vw,58px) var(--serif);margin:0 0 6px;text-align:c
 .pol span{display:block;text-align:center;font-size:22px;margin-top:6px;animation:beat 1.6s infinite}
 #love{margin-top:38px;font-size:clamp(42px,8vw,76px)}
 #card{position:relative;animation:cg 4s ease-in-out infinite alternate;max-width:660px;width:100%;padding:30px 28px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff2a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 50px #0005}
-#card h3{font:var(--script);font-size:42px;margin:0 0 14px;text-align:center;font-weight:400}
+#card h3{font-family:var(--script);font-size:42px;margin:0 0 14px;text-align:center;font-weight:400}
 #txt{font:500 clamp(20px,3.4vw,25px)/1.5 var(--hand);white-space:pre-wrap;min-height:380px}
-#txt.t::after{content:'|';animation:bl .7s infinite}
+.cu{display:inline-block;width:0;overflow:visible}
+.cu::after{content:'|';animation:bl .7s infinite}
+.cu.off::after{content:''}
 @keyframes bl{50%{opacity:0}}
 #songs{display:grid;grid-template-columns:1fr;gap:16px;max-width:560px;width:100%}
 .song{cursor:pointer}
@@ -102,7 +104,7 @@ h2{font:italic 600 clamp(34px,6vw,58px) var(--serif);margin:0 0 6px;text-align:c
 .eq s:nth-child(2){animation-delay:.15s!important}.eq s:nth-child(3){animation-delay:.3s!important}.eq s:nth-child(4){animation-delay:.45s!important}
 @keyframes eq{to{height:14px}}
 footer{min-height:85vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;overflow:hidden;text-align:center;padding:40px 20px}
-#ft{font:var(--script);font-size:clamp(46px,11vw,100px);line-height:1.2;position:relative;z-index:2;text-shadow:0 0 24px #ff8fa388}
+#ft{font-family:var(--script);font-weight:400;font-size:clamp(46px,11vw,100px);line-height:1.2;position:relative;z-index:2;text-shadow:0 0 24px #ff8fa388}
 #ft span{display:inline-block;opacity:0}
 #ft.go span{animation:lp .8s var(--d) both,wv 2.6s calc(var(--d) + 1.2s) ease-in-out infinite}
 #ft .hh{color:#ff5a74}
@@ -111,6 +113,22 @@ footer{min-height:85vh;display:flex;align-items:center;justify-content:center;po
 #eh{position:absolute;inset:0;pointer-events:none}
 #eh b,.bh b{position:absolute;left:50%;top:50%;color:#ff5a74;font-weight:400;opacity:0;animation:bu var(--t) ease-out forwards}
 @keyframes bu{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--rr))}}
+@media(max-width:600px){
+  section{padding:9vh 5vw}
+  #wall{gap:16px}
+  .pol{width:calc(50% - 12px);max-width:170px;padding:7px 7px 24px}
+  .pol div{height:118px;font-size:18px}
+  #card{padding:22px 16px}
+  #card h3{font-size:36px}
+  #txt{min-height:0}
+  #songs{gap:12px}
+  .song{padding:12px;gap:12px}
+  .art{width:50px;height:50px}
+  #bar{gap:8px;padding:10px}
+  .bd{width:42px;height:42px}
+  .bc button{width:30px}
+}
+@media(max-height:560px){#lock .heart{width:34px;height:32px}#msg{height:16px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -245,8 +263,10 @@ Q.forEach(function(q,i){
 var LETTER="I have loved you for almost a year now, and I have never felt this much for anyone. Not even for myself. I love you more than anything, more than what I can say or tell. I love you for who you are and for who you are becoming. I love you in every detail, I love you in every part of my story, every chapter, every word.\n\nOh how beautiful your eyes are, oh how beautiful you are, how charming and amazing of a human being you are. You are the brightest star in the darkest day, the soulmate that lights up my path. Oh how I wish I had met you earlier in my life.\n\nI know I\u2019ll always love you, my beloved wife, my beloved girlfriend and most importantly my everything.\n\nYours truly,\nPratik Suwal";
 var typed=false,tx=$('#txt');
 function type(){
-  if(typed)return;typed=true;var i=0;tx.className='t';
-  (function s(){tx.textContent=LETTER.slice(0,i++);if(i<=LETTER.length)setTimeout(s,26);else{tx.className='';hb($('#cb'))}})();
+  if(typed)return;typed=true;var i=0;
+  tx.innerHTML='<span></span><span class="cu"></span><span style="visibility:hidden"></span>';
+  var a=tx.children[0],cu=tx.children[1],h=tx.children[2];
+  (function s(){a.textContent=LETTER.slice(0,i);h.textContent=LETTER.slice(i);i++;if(i<=LETTER.length)setTimeout(s,26);else{a.textContent=LETTER;h.textContent='';cu.className='cu off';hb($('#cb'))}})();
   tx.onclick=function(){i=LETTER.length};
 }
 
