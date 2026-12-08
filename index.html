@@ -271,7 +271,7 @@ function type(){
 }
 
 /* songs: [title, artist, color1, color2, spotifyTrackId, audioUrl] -- an audioUrl (mp3) plays inside the page player */
-var S=[['Yo Mutu Mero','Yabesh Thapa','#ff8fa3','#c8102e','',''],['Coming Up Roses','Harry Styles','#f7b267','#d1495b','',''],['Her','JVKE','#9ec5f0','#5b6ee1','',''],['Perfect','Ed Sheeran','#f4d58d','#bf4342','0tgVpDi06FyKpA1z0VMD4v',''],['Kasari','Yabesh Thapa','#b9a3e3','#7a2e65','','']];
+var S=[['Yo Mutu Mero','Yabesh Thapa','#ff8fa3','#c8102e','album/5HG4L9mvKp4NTyIFDIxFir',''],['Coming Up Roses','Harry Styles','#f7b267','#d1495b','0QPdjsMOUhwouq1NS3HwfQ',''],['Her','JVKE','#9ec5f0','#5b6ee1','6G9YlbU3ByPJQvOFDRdwyM',''],['Perfect','Ed Sheeran','#f4d58d','#bf4342','0tgVpDi06FyKpA1z0VMD4v',''],['Kasari','Yabesh Thapa','#b9a3e3','#7a2e65','2rXfg1yLOb8tKgSM7Xj5UH','']];
 var au=$('#au'),bar=$('#bar'),cur=-1;
 function playIdx(i){
   var s=S[i];
@@ -296,7 +296,17 @@ S.forEach(function(s,i){
   w.querySelector('.art').style.setProperty('--a',s[2]);w.querySelector('.art').style.setProperty('--b',s[3]);
   w.querySelector('b').textContent=s[0];w.querySelector('small').textContent=s[1];
   w.querySelector('.song').onclick=function(){
-    if(!s[5]&&s[4]){var em=w.querySelector('.emb');if(em.firstChild){em.innerHTML=''}else{var fr=document.createElement('iframe');fr.src='https://open.spotify.com/embed/track/'+s[4]+'?theme=0';fr.allow='autoplay; encrypted-media; clipboard-write';em.appendChild(fr)}return}
+    if(!s[5]&&s[4]){
+      var em=w.querySelector('.emb'),path=s[4].indexOf('/')>0?s[4]:'track/'+s[4];
+      document.querySelectorAll('.emb').forEach(function(o){if(o!==em)o.innerHTML=''});
+      if(em.firstChild){em.innerHTML=''}
+      else{
+        var fr=document.createElement('iframe');fr.src='https://open.spotify.com/embed/'+path+'?theme=0';fr.allow='autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture';fr.title=s[0];
+        var lk=document.createElement('a');lk.href='https://open.spotify.com/'+path;lk.target='_blank';lk.rel='noopener';lk.textContent='open in Spotify \u2661';
+        lk.style.cssText='display:block;text-align:center;margin-top:8px;font:500 18px var(--hand);color:#ffb3c0;text-decoration:none';
+        em.appendChild(fr);em.appendChild(lk);
+      }
+      return}
     playIdx(i)};
   $('#songs').appendChild(w);
 });
